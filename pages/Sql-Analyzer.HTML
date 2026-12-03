@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Analyzer | Database Design Doctor</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #26334a;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px;
+    margin: 8px 0;
+    color: #dbeafe;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #172554;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+textarea {
+    width: 100%;
+    height: 210px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+    background: #f8fafc;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin: 12px 6px 0 0;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.stat h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat p {
+    font-size: 27px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 10px;
+}
+
+.finding {
+    padding: 15px;
+    margin: 12px 0;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left-color: #f59e0b;
+}
+
+.success {
+    background: #f0fdf4;
+    border-left-color: #16a34a;
+}
+
+.hidden {
+    display: none;
+}
+
+.table-list {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>🩺 Database Doctor</h2>
+
+    <a href="Dashboard.HTML">Dashboard</a>
+    <a href="Sql-Analyzer.HTML" class="active">SQL Analyzer</a>
+    <a href="er.diagram.HTML">ER Diagram</a>
+    <a href="Impact.map.HTML">Impact Map</a>
+    <a href="reports.HTML">Reports</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <h1>SQL Analyzer</h1>
+        <p>Analyze your database schema and identify design problems.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>Total Tables</h3>
+            <p id="totalTables">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Primary Keys</h3>
+            <p id="totalKeys">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Issues Found</h3>
+            <p id="totalIssues">0</p>
+        </div>
+
+    </div>
+
+    <section class="card">
+
+        <h2>SQL Schema Input</h2>
+
+        <p style="margin-bottom:15px;color:#64748b">
+            Paste your CREATE TABLE SQL statements below.
+        </p>
+
+        <textarea id="sqlInput"
+        placeholder="Paste your CREATE TABLE statements here..."></textarea>
+
+        <button onclick="loadSample()">Load Sample SQL</button>
+
+        <button onclick="analyzeSQL()">Analyze Database</button>
+
+        <button class="secondary" onclick="clearAll()">Clear</button>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Analysis Results</h2>
+
+        <div id="results">
+            <p style="color:#64748b">
+                Your analysis results will appear here.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Detected Tables</h2>
+
+        <ul id="tableList" class="table-list">
+            <li>No tables detected yet.</li>
+        </ul>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Suggested Correction</h2>
+
+        <div id="correction">
+            <p style="color:#64748b">
+                Suggested SQL corrections will appear here after analysis.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+function loadSample() {
+
+    document.getElementById("sqlInput").value =
+`CREATE TABLE students (
+    id INTEGER,
+    name VARCHAR(100),
+    email VARCHAR(100)
+);
+
+CREATE TABLE enrollments (
+    id INTEGER PRIMARY KEY,
+    student_id INTEGER,
+    course VARCHAR(100),
+    FOREIGN KEY (student_id) REFERENCES students(id)
+);`;
+
+}
+
+function analyzeSQL() {
+
+    const sql = document.getElementById("sqlInput").value.trim();
+
+    if (!sql) {
+        alert("Please enter SQL statements first.");
+        return;
+    }
+
+    const tablePattern =
+    /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([\w]+)["`]?\s*\(([\s\S]*?)\)\s*;/gi;
+
+    const tables = [...sql.matchAll(tablePattern)];
+
+    const results = document.getElementById("results");
+    const tableList = document.getElementById("tableList");
+    const correction = document.getElementById("correction");
+
+    let issues = [];
+    let suggestions = [];
+    let keys = 0;
+
+    if (tables.length === 0) {
+
+        results.innerHTML =
+        '<div class="finding warning">No valid CREATE TABLE statement detected. Please check your SQL syntax.</div>';
+
+        document.getElementById("totalTables").textContent = 0;
+        document.getElementById("totalKeys").textContent = 0;
+        document.getElementById("totalIssues").textContent = 0;
+
+        tableList.innerHTML = "<li>No tables detected.</li>";
+        correction.innerHTML = "<p>No correction available.</p>";
+
+        return;
+    }
+
+    let names = [];
+
+    tables.forEach((table, index) => {
+
+        const name = table[1];
+        const body = table[2];
+
+        names.push(name);
+
+        const hasPK = /PRIMARY\s+KEY/i.test(body);
+        const hasFK = /FOREIGN\s+KEY/i.test(body);
+
+        if (hasPK) {
+            keys++;
+        } else {
+
+            issues.push(
+                `<div class="finding warning">
+                <strong>Missing Primary Key:</strong>
+                Table "${name}" does not have a declared PRIMARY KEY.
+                </div>`
+            );
+
+            suggestions.push(
+                `-- Review a suitable primary key for ${name}`
+            );
+
+        }
+
+        if (!hasFK && /(?:_id)\b/i.test(body)) {
+
+            issues.push(
+                `<div class="finding warning">
+                <strong>Possible Foreign Key Issue:</strong>
+                Table "${name}" has an ID-like column but no declared foreign key.
+                Please review its relationship.
+                </div>`
+            );
+
+        }
+
+    });
+
+    const references = [...sql.matchAll(/REFERENCES\s+["`]?([\w]+)["`]?/gi)];
+
+    references.forEach(ref => {
+
+        if (!names.some(n => n.toLowerCase() === ref[1].toLowerCase())) {
+
+            issues.push(
+                `<div class="finding warning">
+                <strong>Unclear Reference:</strong>
+                Referenced table "${ref[1]}" was not found in the supplied schema.
+                </div>`
+            );
+
+        }
+
+    });
+
+    if (issues.length === 0) {
+
+        issues.push(
+            '<div class="finding success">No basic primary-key or reference issues detected. Further design review is recommended.</div>'
+        );
+
+    }
+
+    document.getElementById("totalTables").textContent = tables.length;
+
+    document.getElementById("totalKeys").textContent = keys;
+
+    document.getElementById("totalIssues").textContent =
+    issues.filter(x => x.includes("warning")).length;
+    // Save analysis data for Reports page
+const reportData = {
+    tables: tables.length,
+    keys: keys,
+    issues: issues.filter(x => x.includes("warning")).length,
+    summary: "Analysis completed. " + tables.length +
+             " tables detected, " + keys +
+             " tables with primary keys, and " +
+             issues.filter(x => x.includes("warning")).length +
+             " issues found.",
+    tableNames: names
+};
+
+// Count total SQL analyses
+let schemaCount = Number(
+    localStorage.getItem("schemasAnalyzed")
+) || 0;
+
+schemaCount++;
+
+localStorage.setItem(
+    "schemasAnalyzed",
+    schemaCount
+);
+
+
+localStorage.setItem("databaseReport", JSON.stringify(reportData));
+
+
+// Save Recent Activity History
+let history = JSON.parse(
+    localStorage.getItem("databaseHistory") || "[]"
+);
+
+history.unshift({
+    name: names.join(", "),
+    activity: "SQL Analysis",
+    status: "Completed",
+    date: new Date().toLocaleString()
+});
+
+// Keep latest 10 activities
+history = history.slice(0, 10);
+
+localStorage.setItem(
+    "databaseHistory",
+    JSON.stringify(history)
+);
+
+
+    results.innerHTML = issues.join("");
+
+    tableList.innerHTML = names.map(
+        name => `<li>${name}</li>`
+    ).join("");
+
+    if (suggestions.length > 0) {
+
+        correction.innerHTML =
+        `<p>Review these suggested corrections:</p>
+        <textarea readonly>${suggestions.join("\n")}</textarea>
+        <p style="color:#64748b;margin-top:10px">
+        These are draft suggestions only. Review them before using.
+        </p>`;
+
+    } else {
+
+        correction.innerHTML =
+        '<div class="finding success">No basic primary-key correction suggested.</div>';
+
+    }
+
+}
+
+function clearAll() {
+
+    document.getElementById("sqlInput").value = "";
+
+    document.getElementById("totalTables").textContent = 0;
+    document.getElementById("totalKeys").textContent = 0;
+    document.getElementById("totalIssues").textContent = 0;
+
+    document.getElementById("results").innerHTML =
+    "Your analysis results will appear here.";
+
+    document.getElementById("tableList").innerHTML =
+    "<li>No tables detected yet.</li>";
+
+    document.getElementById("correction").innerHTML =
+    "Suggested SQL corrections will appear here.";
+
+}
+
+</script>
+
+</body>
+</html>

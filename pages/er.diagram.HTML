@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ER Diagram | Database Design Doctor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    background: #172554;
+    padding: 25px 15px;
+    color: white;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px;
+    margin: 8px 0;
+    color: #dbeafe;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: monospace;
+}
+
+button {
+    padding: 12px 20px;
+    margin-top: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.diagram {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+.table-box {
+    width: 250px;
+    background: white;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-title {
+    background: #172554;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.column {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.column:last-child {
+    border-bottom: none;
+}
+
+.pk {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.fk {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.note {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+<h2>🩺 Database Doctor</h2>
+
+<a href="Dashboard.HTML">Dashboard</a>
+<a href="Sql-Analyzer.HTML">SQL Analyzer</a>
+<a href="er.diagram.HTML" class="active">ER Diagram</a>
+<a href="Impact.map.HTML">Impact Map</a>
+<a href="reports.HTML">Reports</a>
+</aside>
+
+<main class="main">
+
+<h1>ER Diagram</h1>
+<p style="color:#64748b;margin-bottom:25px">
+Visualize your database tables and relationships.
+</p>
+
+<div class="card">
+<h2>Enter SQL Schema</h2>
+
+<textarea id="sql" placeholder="Paste CREATE TABLE statements here..."></textarea>
+
+<button onclick="loadSample()">Load Sample</button>
+<button onclick="generate()">Generate ER Diagram</button>
+<button onclick="clearDiagram()">Clear</button>
+</div>
+
+<div class="card">
+<h2>Database Structure</h2>
+
+<div id="diagram" class="diagram">
+<p>Your ER Diagram will appear here.</p>
+</div>
+
+<p class="note">
+🔵 PK = Primary Key &nbsp; | &nbsp;
+🟠 FK = Foreign Key
+</p>
+</div>
+
+</main>
+
+<script src="../JS/er.diagram.JS"> 
+
+</script>
+</body>
+</html>

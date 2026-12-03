@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impact Map - Database Design Doctor</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #263445;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h2 {
+    margin-bottom: 8px;
+}
+
+nav {
+    background: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 6px #ddd;
+}
+
+nav a {
+    text-decoration: none;
+    color: #2463a6;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #68778a;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #e0e5ed;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px;
+    border: 1px solid #ccd5e0;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-family: monospace;
+}
+
+button {
+    background: #2463a6;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174778;
+}
+
+#results {
+    margin-top: 20px;
+}
+
+.table-item {
+    background: #eaf2ff;
+    border-left: 5px solid #2463a6;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 7px;
+}
+
+.table-item h3 {
+    margin-bottom: 8px;
+    color: #174778;
+}
+
+.warning {
+    color: #b45309;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Database Design Doctor</h2>
+    <p>Database Impact Analysis</p>
+</header>
+
+<nav>
+    <a href="Dashboard.HTML">Dashboard</a>
+    <a href="Sql-Analyzer.HTML">SQL Analyzer</a>
+    <a href="er.diagram.HTML">ER Diagram</a>
+    <a href="Impact.map.HTML">Impact Map</a>
+    <a href="reports.HTML">Reports</a>
+</nav>
+
+<div class="container">
+
+    <h1>Impact Map</h1>
+    <p class="description">
+        Analyze how database tables and columns may be affected by schema changes.
+    </p>
+
+    <div class="card">
+        <h2>Enter SQL Schema</h2>
+        <textarea id="sqlInput" placeholder="Paste your CREATE TABLE SQL code here..."></textarea>
+        <button onclick="analyzeImpact()">Analyze Impact</button>
+        <button onclick="clearData()">Clear</button>
+
+<br>
+
+<h2>Upload Code File</h2>
+
+<input type="file" id="codeFile" accept=".js,.py">
+
+<button onclick="analyzeCodeFile()">
+    Analyze Code File
+</button>
+
+<div id="codeResults"></div>
+
+    </div>
+
+    <div class="card">
+        <h2>Impact Analysis Results</h2>
+        <div id="results">
+            <p>No analysis performed yet.</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="../JS/impact.map-view.js">
+</script>
+</body>
+</html>

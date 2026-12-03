@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Database Design Doctor | Dashboard</title>
+
+    <link rel="stylesheet" href="../CSS/DashBoard.css">
+
+    <script src="../JS/main.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">DB</div>
+            <div>
+                <h2>Database</h2>
+                <span>Design Doctor</span>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="DashBoard.HTML" class="menu-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="Sql-Analyzer.HTML" class="menu-link">
+                <span>⌘</span> SQL Analyzer
+            </a>
+
+            <a href="er.diagram.HTML" class="menu-link">
+                <span>◇</span> ER Diagram
+            </a>
+
+            <a href="Impact.map.HTML" class="menu-link">
+                <span>⌁</span> Code Impact Map
+            </a>
+
+            <a href="reports.HTML" class="menu-link">
+                <span>▤</span> Saved Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="menu-heading">OTHER</p>
+
+            <a href="#" class="menu-link">
+                <span>ⓘ</span> Help & Support
+            </a>
+
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <div>
+                    <h4>Project User</h4>
+                    <small>Database Analyst</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+                <p class="breadcrumb">MAIN MENU / DASHBOARD</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="header-right">
+                <span class="welcome-text">Welcome to Database Design Doctor</span>
+                <div class="header-avatar">U</div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Welcome to Database Design Doctor!</h2>
+
+                <p>
+                    Analyze your database schema, identify design issues
+                    and understand code dependencies.
+                </p>
+
+                <a href="Sql-Analyzer.HTML" class="primary-button">
+                    Start New Analysis →
+                </a>
+            </div>
+
+            <div class="welcome-icon">🗄️</div>
+
+        </section>
+
+
+       
+<!-- STATISTICS -->
+<section class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue-icon">▤</div>
+        <p>Total Schemas Analyzed</p>
+        <h2 id="totalSchemas">0</h2>
+        <small>Actual data</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange-icon">⚠</div>
+        <p>Issues Identified</p>
+        <h2 id="totalIssues">0</h2>
+        <small>Actual data</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green-icon">✓</div>
+        <p>Reports Generated</p>
+        <h2 id="totalReports">0</h2>
+        <small>Actual data</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple-icon">⌘</div>
+        <p>Code Files Analyzed</p>
+        <h2 id="totalFiles">0</h2>
+        <small>Actual data</small>
+    </div>
+
+</section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Choose what you want to do next.</p>
+                </div>
+            </div>
+
+            <div class="action-grid">
+
+                <a href="Sql-Analyzer.HTML" class="action-card">
+                    <div class="action-icon">⌘</div>
+                    <h3>SQL Analyzer</h3>
+                    <p>Analyze SQL schema and identify database design issues.</p>
+                    <span>Open Analyzer →</span>
+                </a>
+
+                <a href="er.diagram.HTML" class="action-card">
+                    <div class="action-icon">◇</div>
+                    <h3>ER Diagram</h3>
+                    <p>View database tables and their relationships.</p>
+                    <span>View Diagram →</span>
+                </a>
+
+                <a href="Impact.map.HTML" class="action-card">
+                    <div class="action-icon">⌁</div>
+                    <h3>Code Impact Map</h3>
+                    <p>Find database references in Python source code.</p>
+                    <span>Analyze Code →</span>
+                </a>
+
+                <a href="reports.HTML" class="action-card">
+                    <div class="action-icon">▤</div>
+                    <h3>Saved Reports</h3>
+                    <p>View your previous database analysis reports.</p>
+                    <span>View Reports →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ACTIVITY -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Activity</h2>
+                    <p>Your latest analysis activities.</p>
+                </div>
+
+                <a href="reports.HTML" class="view-all">
+                    View All →
+                </a>
+            </div>
+
+            <div class="activity-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Activity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                   
+<tbody id="recentActivity">
+    <tr>
+        <td colspan="3">No recent activity available.</td>
+    </tr>
+</tbody>
+
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 Database Design Doctor. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

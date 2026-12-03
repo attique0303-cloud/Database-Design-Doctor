@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports - Database Design Doctor</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #263445;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h2 {
+    margin-bottom: 8px;
+}
+
+nav {
+    background: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 6px #ddd;
+}
+
+nav a {
+    text-decoration: none;
+    color: #2463a6;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+}
+
+.description {
+    color: #68778a;
+    margin: 10px 0 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #e0e5ed;
+}
+
+.card h3 {
+    color: #68778a;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2463a6;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #e0e5ed;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+}
+
+.section p {
+    line-height: 1.8;
+}
+
+button {
+    background: #2463a6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px 8px 5px 0;
+}
+
+button:hover {
+    background: #174778;
+}
+
+#reportDate {
+    color: #68778a;
+    margin-bottom: 15px;
+}
+
+@media print {
+    nav, button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card, .section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Database Design Doctor</h2>
+    <p>Database Analysis Reports</p>
+</header>
+
+<nav>
+    <a href="Dashboard.HTML">Dashboard</a>
+    <a href="Sql-Analyzer.HTML">SQL Analyzer</a>
+    <a href="er.diagram.HTML">ER Diagram</a>
+    <a href="Impact.map.HTML">Impact Map</a>
+    <a href="reports.HTML">Reports</a>
+</nav>
+
+<div class="container">
+
+    <h1>Database Reports</h1>
+    <p class="description">
+        View your database analysis summary and generate a printable report.
+    </p>
+
+    <p id="reportDate"></p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Tables</h3>
+            <div class="number" id="tables">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Primary Keys</h3>
+            <div class="number" id="keys">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Issues Found</h3>
+            <div class="number" id="issues">0</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Report Summary</h2>
+        <p id="summary">
+            No analysis data is available yet. Please analyze your SQL schema first.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Recommendations</h2>
+        <p>
+            1. Every table should have a suitable Primary Key.<br>
+            2. Use Foreign Keys to define relationships between tables.<br>
+            3. Avoid unnecessary duplicate data.<br>
+            4. Review database structure before making changes.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Report Actions</h2>
+        <button onclick="window.print()">Print Report</button>
+        <button onclick="downloadReport()">Download Report</button>
+        <button onclick="location.reload()">Refresh Report</button>
+    </div>
+
+</div>
+
+
+<script src="../JS/reports.JS"></script>
+
+
+</body>
+</html>
